@@ -1,37 +1,56 @@
-from flask import Flask, render_template, request, redirect
-from database.requirement import init_db, insert_job, fetch_jobs
+from flask import Flask, render_template, request, redirect, jsonify
+from agents.job_description import job_description_graph
 
 app = Flask(__name__)
 
-init_db()
 
 @app.route("/")
 def home():
-    return render_template("home.html")
+    return render_template("login.html")
 
-@app.route("/add_requirement",methods=["GET","POST"])
-def add_requirement():
-    if request.method == "POST":
-        job_title = request.form["title"]
-        skills = request.form["skills"]
-        experience = request.form["experience"]
+@app.route("/hr.html")
+def HR_dashborad():
+    return render_template("HR.html")
 
-        insert_job(job_title, skills, experience)
+@app.route("/create_job_description", methods = ['POST'])
+def create_job_description():
+    try:
+        data = request.get_json()
+        designation = data['designation']
+        technical_skills = data['technical_skills']
+        experience_level = data['experience_level']
 
-        return render_template(
-            "success.html", 
-            title=job_title, 
-            skills=skills, 
-            experience=experience
-        )
+        inputs = {
+            "designation":designation,
+            "technical_skills":technical_skills,
+            "experience_level":experience_level,
+            "job_description":""
+        }
 
-    return render_template("requirement_form.html")
+        result = job_description_graph.invoke(inputs)
+        job_description = result.get("job_description", "no description generated")
 
-@app.route("/show_requirement",methods=["GET"])
-def show_requirements():
-    jobs = fetch_jobs()
-    return render_template("requirements.html", jobs=jobs)
+        return jsonify({"designation":designation,"technical_skills":technical_skills,"experience_level":experience_level,"job_description":job_description})
+    except Exception as e:
+        return jsonify({
+            "success": False,
+            "error":str(e)
+        }),500
 
+@app.route("/view_description")
+def view_description():
+    designation = request.args.get("designation")
+    technical_skills = request.args.get("skills")
+    experience_level = request.args.get("experience")
+    job_description = request.args.get("job_description")
+
+    return render_template(
+        "view_description.html",
+        designation=designation,
+        technical_skills=technical_skills,
+        experience_level=experience_level,
+        job_description=job_description
+    )
 
 if __name__=="__main__":
     app.run(debug=True)

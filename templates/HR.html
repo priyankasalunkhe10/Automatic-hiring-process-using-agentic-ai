@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Dashboard - AI Hiring Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .dashboard-container {
+        background: #f8f9fa;
+        min-height: 100vh;
+    }
+    .step-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: none;
+    }
+    .step-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+        
+    .multi-select-btn {
+        transition: all 0.2s ease;
+        border: 2px solid #dee2e6;
+        background: white;
+        color: #495057;
+    }
+        
+    .multi-select-btn:hover {
+        transform: translateY(-2px);
+        border-color: #6c757d;
+    }
+        
+    .multi-select-btn.selected {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        color: white;
+        border-color: #007bff;
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+    }
+    .gradient-btn {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        color: #fff;
+        border: none;
+    }
+    .gradient-btn-success {
+        background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+        color: #fff;
+        border: none;
+    }
+    .navbar-custom {
+        background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span class="navbar-brand">
+        <i class="bi bi-speedometer2 me-2"></i> HR Dashboard
+      </span>
+      <span class="text-white fw-semibold" id="welcomeUser"></span>
+      <button onclick="logout()" class="btn btn-outline-light">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <div class="container py-4">
+     <div class="row mb-4">
+      <div class="col-12">
+       <div class="step-card p-4">
+        <h2 class="h4 mb-2">Welcome to AI Hiring Management</h2>
+        <p class="text-muted mb-0">Complete hiring workflow from job creation to offer letters</p>
+       </div>
+      </div>
+     </div>
+     <!-- Step 1: Job Creation -->
+     <div class="row mb-4">
+      <div class="col-12">
+       <div class="step-card p-4">
+        <h3 class="h5 mb-4"><span class="badge bg-primary me-2">1</span> Create Job Position</h3>
+        <div class="row mb-4">
+
+         <div class="col-md-4 mb-3"><label class="form-label fw-semibold">Designation</label>
+          <div class="row g-2" id="designation-options">
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="Software Engineer">Software Engineer</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="Frontend Developer">Frontend Developer</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="Backend Developer">Backend Developer</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="Full Stack Developer">Full Stack Developer</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="Data Scientist">Data Scientist</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="DevOps Engineer">DevOps Engineer</button>
+           </div>
+          </div>
+         </div>
+
+         <div class="col-md-4 mb-3"><label class="form-label fw-semibold">Technical Skills</label>
+          <div class="row g-2" id="skills-options">
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="JavaScript">JavaScript</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="Python">Python</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="React">React</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="Node.js">Node.js</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="Java">Java</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="AWS">AWS</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="Docker">Docker</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="SQL">SQL</button>
+           </div>
+          </div>
+         </div>
+         
+         <div class="col-md-4 mb-3"><label class="form-label fw-semibold">Experience Level</label>
+          <div class="row g-2" id="experience-options">
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="0-1 years">0-1 years</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="1-3 years">1-3 years</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="3-5 years">3-5 years</button>
+           </div>
+           <div class="col-6"><button type="button" class="btn btn-sm multi-select-btn w-100" data-value="5+ years">5+ years</button>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap"><button id="create-job-btn" onclick="createJobDescription()" class="btn gradient-btn"> <i class="bi bi-plus-circle me-1"></i> Create Job Description </button> <button onclick="viewJobDescriptions()" class="btn btn-outline-secondary"> <i class="bi bi-eye me-1"></i> View Job Descriptions </button>
+        </div>
+       </div>
+      </div>
+     </div>
+
+     <div class="row mb-4">
+      <div class="col-md-6">
+       <div class="step-card p-4 h-100">
+        <h3 class="h5 mb-3"><span class="badge bg-warning me-2">2</span> Job Posting</h3>
+        <div class="d-flex gap-2 flex-wrap"><button onclick="postToNaukri()" class="btn gradient-btn-warning"> <i class="bi bi-upload me-1"></i> Post on Naukri.com </button> <button onclick="viewPostedJobs()" class="btn btn-outline-secondary"> <i class="bi bi-list-ul me-1"></i> View Posted Jobs </button>
+        </div>
+       </div>
+      </div>
+
+      <div class="col-md-6">
+       <div class="step-card p-4 h-100">
+        <h3 class="h5 mb-3"><span class="badge bg-info me-2">3</span> Resume Management</h3>
+        <div class="d-flex gap-2 flex-wrap"><button onclick="pullResumes()" class="btn gradient-btn-info"> <i class="bi bi-download me-1"></i> Pull Resumes </button> <button onclick="viewResumes()" class="btn btn-outline-secondary"> <i class="bi bi-file-earmark-text me-1"></i> View All Resumes </button>
+        </div>
+       </div>
+      </div>
+     </div>
+
+     <div class="row mb-4">
+      <div class="col-md-6">
+       <div class="step-card p-4 h-100">
+        <h3 class="h5 mb-3"><span class="badge bg-success me-2">4</span> Candidate Shortlisting</h3>
+        <div class="d-flex gap-2 flex-wrap"><button onclick="shortlistCandidates()" class="btn gradient-btn-success"> <i class="bi bi-check-circle me-1"></i> AI Shortlist Candidates </button> <button onclick="viewShortlisted()" class="btn btn-outline-secondary"> <i class="bi bi-people me-1"></i> View Shortlisted </button>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-6">
+       <div class="step-card p-4 h-100">
+        <h3 class="h5 mb-3"><span class="badge bg-danger me-2">5</span> Interview Process</h3>
+        <div class="d-flex gap-2 flex-wrap"><button onclick="sendInterviewInvitations()" class="btn gradient-btn-danger"> <i class="bi bi-envelope me-1"></i> Send Interview Invitations </button> <button onclick="viewInterviewSchedule()" class="btn btn-outline-secondary"> <i class="bi bi-calendar-event me-1"></i> View Schedule </button>
+        </div>
+       </div>
+      </div>
+     </div>
+
+     <div class="row mb-4">
+      <div class="col-md-6">
+       <div class="step-card p-4 h-100">
+        <h3 class="h5 mb-3"><span class="badge bg-secondary me-2">6</span> Technical Feedback</h3>
+        <div class="d-flex gap-2 flex-wrap"><button onclick="viewTechnicalFeedback()" class="btn btn-outline-secondary"> <i class="bi bi-chat-square-text me-1"></i> View Technical Feedback </button> <button onclick="selectCandidates()" class="btn gradient-btn-success"> <i class="bi bi-person-check me-1"></i> Select Final Candidates </button>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-6">
+       <div class="step-card p-4 h-100">
+        <h3 class="h5 mb-3"><span class="badge bg-dark me-2">7</span> Offer Management</h3>
+        <div class="d-flex gap-2 flex-wrap"><button onclick="createOfferLetters()" class="btn gradient-btn-purple"> <i class="bi bi-file-earmark-plus me-1"></i> Create Offer Letters </button> <button onclick="viewOfferLetters()" class="btn btn-outline-secondary"> <i class="bi bi-file-earmark me-1"></i> View Offers </button> <button onclick="sendOfferLetters()" class="btn gradient-btn"> <i class="bi bi-send me-1"></i> Send Offers </button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+    <script>
+    window.onload = function() {
+      const user = localStorage.getItem("loggedUser");
+      const role = localStorage.getItem("userRole");
+
+      if (!user || role !== "hr") {
+        alert("Access denied! Please login as HR first.");
+        window.location.href = "/";
+      } else {
+        document.getElementById("welcomeUser").textContent = "Welcome, " + user;
+      }
+    };
+
+    function logout() {
+      localStorage.removeItem("loggedUser");
+      localStorage.removeItem("userRole");
+      window.location.href = "/";
+    }
+  </script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  
+  const designationButtons = document.querySelectorAll("#designation-options .multi-select-btn");
+  designationButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      designationButtons.forEach(b => b.classList.remove("selected")); 
+      btn.classList.add("selected");
+      localStorage.setItem("designation", btn.dataset.value);
+    });
+  });
+
+  const skillButtons = document.querySelectorAll("#skills-options .multi-select-btn");
+  skillButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.classList.toggle("selected");
+      let selectedSkills = Array.from(skillButtons)
+        .filter(b => b.classList.contains("selected"))
+        .map(b => b.dataset.value);
+      localStorage.setItem("skills", selectedSkills.join(", "));
+    });
+  });
+
+  
+  const experienceButtons = document.querySelectorAll("#experience-options .multi-select-btn");
+  experienceButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      experienceButtons.forEach(b => b.classList.remove("selected")); // only one active
+      btn.classList.add("selected");
+      localStorage.setItem("experience", btn.dataset.value);
+    });
+  });
+});
+
+
+function createJobDescription() {
+  const designation = localStorage.getItem("designation");
+  const technical_skills = localStorage.getItem("skills");
+  const experience_level = localStorage.getItem("experience");
+
+  if (!designation || !technical_skills || !experience_level) {
+    alert("Please select designation, technical skills, and experience level first!");
+    return;
+  }
+
+  fetch("/create_job_description", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ designation, technical_skills, experience_level })
+  })
+    .then(response => response.json())
+    .then(data => {
+      if (data.error) {
+        alert("Error creating job description: " + data.error);
+        return;
+      }
+
+      localStorage.setItem("job_description", data.job_description);
+      alert("Job Description Created Successfully!");
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Error creating job description.");
+    });
+}
+
+function viewJobDescriptions() {
+  const jobDescription = localStorage.getItem("job_description");
+  const designation = localStorage.getItem("designation");
+  const skills = localStorage.getItem("skills");
+  const experience = localStorage.getItem("experience");
+
+  if (!jobDescription) {
+    alert("No job description available. Please create one first!");
+    return;
+  }
+
+  window.location.href = `/view_description?designation=${encodeURIComponent(designation)}&skills=${encodeURIComponent(skills)}&experience=${encodeURIComponent(experience)}&job_description=${encodeURIComponent(jobDescription)}`;
+}
+
+</script>
+</body>
+</html>
