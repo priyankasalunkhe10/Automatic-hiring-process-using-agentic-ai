@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>HireMind AI - Automated Hiring Platform</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+            body {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                overflow-x: hidden;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            .page {
+                display: none;
+            }
+
+            .page.active {
+                display: block;
+            }
+
+            .navbar {
+                background: rgba(255, 255, 255, 0.95) !important;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                padding: 15px 0;
+            }
+
+            .navbar-brand {
+                font-size: 28px;
+                font-weight: 700;
+                color: #667eea !important;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                cursor: pointer;
+            }
+
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .btn-login {
+                background: transparent;
+                color: #667eea;
+                border: 2px solid #667eea;
+                padding: 10px 25px;
+                border-radius: 8px;
+                font-weight: 600;
+                margin-right: 10px;
+                transition: all 0.3s ease;
+            }
+
+            .btn-login:hover {
+                background: #667eea;
+                color: white;
+            }
+
+            .btn-signup {
+                background: #667eea;
+                color: white;
+                border: 2px solid #667eea;
+                padding: 10px 25px;
+                border-radius: 8px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+
+            .btn-signup:hover {
+                background: #5568d3;
+                border-color: #5568d3;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            }
+
+            .hero {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                padding: 100px 0;
+                text-align: center;
+                color: white;
+            }
+
+            .hero h1 {
+                font-size: 56px;
+                margin-bottom: 20px;
+                font-weight: 800;
+                line-height: 1.2;
+            }
+
+            .hero p {
+                font-size: 24px;
+                margin-bottom: 40px;
+                opacity: 0.95;
+            }
+
+            .hero-cta {
+                background: white;
+                color: #667eea;
+                padding: 16px 40px;
+                font-size: 18px;
+                border-radius: 10px;
+                font-weight: 700;
+                border: none;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+                transition: all 0.3s ease;
+            }
+
+            .hero-cta:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+            }
+
+            .how-it-works {
+                padding: 80px 0;
+                background: white;
+            }
+
+            .section-title {
+                text-align: center;
+                font-size: 42px;
+                color: #2d3748;
+                margin-bottom: 60px;
+                font-weight: 700;
+            }
+
+            .step-card {
+                background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+                padding: 35px;
+                border-radius: 16px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+                transition: all 0.3s ease;
+                border: 2px solid transparent;
+                height: 100%;
+                margin-bottom: 30px;
+            }
+
+            .step-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 12px 35px rgba(102, 126, 234, 0.2);
+                border-color: #667eea;
+            }
+
+            .step-number {
+                width: 60px;
+                height: 60px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 28px;
+                font-weight: 700;
+                margin-bottom: 20px;
+            }
+
+            .step-card h3 {
+                font-size: 22px;
+                color: #2d3748;
+                margin-bottom: 15px;
+                font-weight: 700;
+            }
+
+            .step-card p {
+                color: #4a5568;
+                line-height: 1.7;
+                margin: 0;
+                font-size: 16px;
+            }
+
+            .features {
+                background: #f7fafc;
+                padding: 80px 0;
+            }
+
+            .feature-card {
+                background: white;
+                padding: 30px;
+                border-radius: 12px;
+                text-align: center;
+                box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+                transition: all 0.3s ease;
+                height: 100%;
+                margin-bottom: 30px;
+            }
+
+            .feature-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            }
+
+            .feature-icon {
+                font-size: 48px;
+                margin-bottom: 15px;
+            }
+
+            .feature-card h4 {
+                font-size: 20px;
+                color: #2d3748;
+                margin-bottom: 10px;
+                font-weight: 600;
+            }
+
+            .feature-card p {
+                color: #718096;
+                margin: 0;
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            .auth-container {
+                min-height: 100vh;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 40px 20px;
+            }
+
+            .auth-card {
+                background: white;
+                border-radius: 20px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                padding: 50px;
+                max-width: 450px;
+                width: 100%;
+            }
+
+            .auth-header {
+                text-align: center;
+                margin-bottom: 40px;
+            }
+
+            .auth-header h2 {
+                font-size: 32px;
+                font-weight: 700;
+                color: #2d3748;
+                margin-bottom: 10px;
+            }
+
+            .auth-header p {
+                color: #718096;
+                font-size: 16px;
+            }
+
+            .form-label {
+                font-weight: 600;
+                color: #2d3748;
+                margin-bottom: 8px;
+            }
+
+            .form-control {
+                padding: 12px 16px;
+                border: 2px solid #e2e8f0;
+                border-radius: 8px;
+                font-size: 16px;
+                transition: all 0.3s ease;
+            }
+
+            .form-control:focus {
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+            .password-input-wrapper {
+                position: relative;
+            }
+
+            .password-toggle {
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: none;
+                border: none;
+                color: #718096;
+                cursor: pointer;
+                padding: 5px;
+            }
+
+            .password-toggle:hover {
+                color: #667eea;
+            }
+
+            .btn-auth {
+                width: 100%;
+                padding: 14px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: 600;
+                margin-top: 20px;
+                transition: all 0.3s ease;
+            }
+
+            .btn-auth:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            }
+
+            .auth-links {
+                text-align: center;
+                margin-top: 25px;
+            }
+
+            .auth-links a {
+                color: #667eea;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+            .auth-links a:hover {
+                text-decoration: underline;
+            }
+
+            .back-home {
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            .back-home a {
+                color: #718096;
+                text-decoration: none;
+                font-size: 14px;
+            }
+
+            .back-home a:hover {
+                color: #667eea;
+            }
+
+            .form-check-input:checked {
+                background-color: #667eea;
+                border-color: #667eea;
+            }
+
+            .role-selection {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+
+            .role-option {
+                position: relative;
+            }
+
+            .role-option input[type="radio"] {
+                position: absolute;
+                opacity: 0;
+            }
+
+            .role-label {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 15px;
+                border: 2px solid #e2e8f0;
+                border-radius: 12px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                text-align: center;
+                background: #f7fafc;
+            }
+
+            .role-label:hover {
+                border-color: #667eea;
+                background: #f0f4ff;
+            }
+
+            .role-option input[type="radio"]:checked + .role-label {
+                border-color: #667eea;
+                background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+                box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            }
+
+            .role-label i {
+                font-size: 32px;
+                color: #667eea;
+                margin-bottom: 10px;
+            }
+
+            .role-label span {
+                font-weight: 600;
+                color: #2d3748;
+                font-size: 16px;
+                margin-bottom: 5px;
+            }
+
+            .role-label small {
+                color: #718096;
+                font-size: 12px;
+            }
+
+            footer {
+                background: #2d3748;
+                color: white;
+                padding: 40px 0;
+                text-align: center;
+            }
+
+            footer p {
+                margin: 0;
+                opacity: 0.8;
+            }
+
+            @media (max-width: 768px) {
+                .hero h1 {
+                    font-size: 36px;
+                }
+
+                .hero p {
+                    font-size: 18px;
+                }
+
+                .section-title {
+                    font-size: 32px;
+                }
+
+                .navbar-brand {
+                    font-size: 22px;
+                }
+
+                .btn-login, .btn-signup {
+                    padding: 8px 20px;
+                    font-size: 14px;
+                }
+
+                .auth-card {
+                    padding: 30px 25px;
+                }
+
+                .auth-header h2 {
+                    font-size: 26px;
+                }
+
+                .role-selection {
+                    grid-template-columns: 1fr;
+                }
+
+                .role-label {
+                    padding: 15px 10px;
+                }
+
+                .role-label i {
+                    font-size: 28px;
+                }
+            }
+        </style>
+        <style>@view-transition { navigation: auto; }</style>
+        <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+        <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+        <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+    </head>
+    <body>
+        <!-- HOME PAGE -->
+        <div id="homePage" class="page active"><!-- Header -->
+        <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+            <div class="container"><a class="navbar-brand" onclick="showPage('homePage')">
+            <svg class="logo-icon" viewbox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="8" fill="#667eea" /> <path d="M12 20L18 26L28 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg> HireMind AI </a>
+            <div class="ms-auto"><button class="btn btn-login" onclick="showPage('loginPage')">Login</button> <button class="btn btn-signup" onclick="showPage('signupPage')">Sign Up</button>
+            </div>
+            </div>
+        </nav><!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+            <h1>Revolutionize Your Hiring Process</h1>
+            <p>AI-powered recruitment automation from job posting to offer letters</p><button class="hero-cta" onclick="showPage('signupPage')">Get Started Today</button>
+            </div>
+        </section><!-- How It Works Section -->
+        <section class="how-it-works">
+            <div class="container">
+            <h2 class="section-title">How HireMind AI Works</h2>
+            <div class="row">
+            <div class="col-lg-4 col-md-6">
+            <div class="step-card">
+                <div class="step-number">
+                1
+                </div>
+                <h3>Requirements Gathering</h3>
+                <p>HRBot collects technical requirements directly from your technical team, understanding exactly what skills and experience you need.</p>
+            </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+            <div class="step-card">
+                <div class="step-number">
+                2
+                </div>
+                <h3>Job Posting</h3>
+                <p>Automatically creates and posts compelling job descriptions on Naukri.com, reaching thousands of qualified candidates.</p>
+            </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+            <div class="step-card">
+                <div class="step-number">
+                3
+                </div>
+                <h3>Candidate Screening</h3>
+                <p>AI-powered screening analyzes applications, shortlisting candidates based on technical skills, experience, and job requirements.</p>
+            </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+            <div class="step-card">
+                <div class="step-number">
+                4
+                </div>
+                <h3>Interview Scheduling</h3>
+                <p>Seamlessly schedules interviews with shortlisted candidates on Google Meet, coordinating with your technical team's availability.</p>
+            </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+            <div class="step-card">
+                <div class="step-number">
+                5
+                </div>
+                <h3>Interview Coordination</h3>
+                <p>Technical team conducts interviews while HRBot manages the process, collecting feedback and final decisions efficiently.</p>
+            </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+            <div class="step-card">
+                <div class="step-number">
+                6
+                </div>
+                <h3>Offer Generation</h3>
+                <p>Automatically generates professional offer letters and sends them via Gmail with complete onboarding details to selected candidates.</p>
+            </div>
+            </div>
+            </div>
+            </div>
+        </section><!-- Features Section -->
+        <section class="features">
+            <div class="container">
+            <h2 class="section-title">Why Choose HireMind AI?</h2>
+            <div class="row">
+            <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon">
+                ⚡
+                </div>
+                <h4>Lightning Fast</h4>
+                <p>Reduce hiring time from weeks to days with automated workflows</p>
+            </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon">
+                🎯
+                </div>
+                <h4>Precise Matching</h4>
+                <p>AI algorithms ensure only the best-fit candidates reach interviews</p>
+            </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon">
+                💰
+                </div>
+                <h4>Cost Effective</h4>
+                <p>Eliminate HR overhead costs while improving hiring quality</p>
+            </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon">
+                🔄
+                </div>
+                <h4>End-to-End Automation</h4>
+                <p>Complete hiring pipeline managed by intelligent AI agents</p>
+            </div>
+            </div>
+            </div>
+            </div>
+        </section><!-- Footer -->
+        <footer>
+            <div class="container">
+            <p>© 2024 HireMind AI. Transforming recruitment with artificial intelligence.</p>
+            </div>
+        </footer>
+        </div><!-- LOGIN PAGE -->
+        <div id="loginPage" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+            <div class="auth-header">
+            <svg class="logo-icon mx-auto mb-3" viewbox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="8" fill="#667eea" /> <path d="M12 20L18 26L28 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h2>Welcome Back</h2>
+            <p>Login to your HireMind AI account</p>
+            </div>
+            <form id="loginForm">
+            <div class="mb-3"><label for="loginEmail" class="form-label">Email Address</label> <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email" required>
+            </div>
+            <div class="mb-3"><label for="loginPassword" class="form-label">Password</label>
+            <div class="password-input-wrapper"><input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required> <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')"> <i class="fas fa-eye" id="loginPasswordIcon"></i> </button>
+            </div>
+            </div>
+            <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="rememberMe"> <label class="form-check-label" for="rememberMe"> Remember me </label>
+            </div><button type="submit" class="btn btn-auth">Login</button>
+            </form>
+            <div class="auth-links">
+            <p>Don't have an account? <a href="#" onclick="showPage('signupPage'); return false;">Sign Up</a></p>
+            </div>
+            <div class="back-home"><a href="#" onclick="showPage('homePage'); return false;"> <i class="fas fa-arrow-left"></i> Back to Home </a>
+            </div>
+            </div>
+        </div>
+        </div><!-- SIGNUP PAGE -->
+        <div id="signupPage" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+            <div class="auth-header">
+            <svg class="logo-icon mx-auto mb-3" viewbox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="8" fill="#667eea" /> <path d="M12 20L18 26L28 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h2>Create Account</h2>
+            <p>Start your journey with HireMind AI</p>
+            </div>
+            <form id="signupForm">
+            <div class="mb-3"><label for="signupName" class="form-label">Full Name</label> <input type="text" class="form-control" id="signupName" placeholder="Enter your full name" required>
+            </div>
+            <div class="mb-3"><label for="signupEmail" class="form-label">Email Address</label> <input type="email" class="form-control" id="signupEmail" placeholder="Enter your email" required>
+            </div>
+            <div class="mb-3"><label class="form-label">I am a</label>
+            <div class="role-selection">
+                <div class="role-option"><input type="radio" class="form-check-input" name="userRole" id="roleHR" value="hr" required> <label class="role-label" for="roleHR"> <i class="fas fa-user-tie"></i> <span>HR Professional</span> <small>Manage recruitment process</small> </label>
+                </div>
+                <div class="role-option"><input type="radio" class="form-check-input" name="userRole" id="roleTech" value="technical" required> <label class="role-label" for="roleTech"> <i class="fas fa-code"></i> <span>Technical Team</span> <small>Conduct interviews &amp; assessments</small> </label>
+                </div>
+            </div>
+            </div>
+            <div class="mb-3"><label for="signupPassword" class="form-label">Password</label>
+            <div class="password-input-wrapper"><input type="password" class="form-control" id="signupPassword" placeholder="Create a password" required> <button type="button" class="password-toggle" onclick="togglePassword('signupPassword')"> <i class="fas fa-eye" id="signupPasswordIcon"></i> </button>
+            </div>
+            </div>
+            <div class="mb-3"><label for="confirmPassword" class="form-label">Confirm Password</label>
+            <div class="password-input-wrapper"><input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" required> <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')"> <i class="fas fa-eye" id="confirmPasswordIcon"></i> </button>
+            </div>
+            </div><button type="submit" class="btn btn-auth">Create Account</button>
+            </form>
+            <div class="auth-links">
+            <p>Already have an account? <a href="#" onclick="showPage('loginPage'); return false;">Login</a></p>
+            </div>
+            <div class="back-home"><a href="#" onclick="showPage('homePage'); return false;"> <i class="fas fa-arrow-left"></i> Back to Home </a>
+            </div>
+            </div>
+        </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+                function showPage(pageId) {
+                    document.querySelectorAll('.page').forEach(page => {
+                        page.classList.remove('active');
+                    });
+                    document.getElementById(pageId).classList.add('active');
+                    window.scrollTo(0, 0);
+                }
+
+                function togglePassword(inputId) {
+                    const input = document.getElementById(inputId);
+                    const icon = document.getElementById(inputId + 'Icon');
+
+
+                    
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    } else {
+                        input.type = 'password';
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    }
+                }
+                
+                document.getElementById('loginForm').addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    console.log("Login button clicked");
+
+                    const email = document.getElementById('loginEmail').value;
+                    const password = document.getElementById('loginPassword').value;
+
+                    try{
+                        const response = await fetch('/api/auth_bp/login', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ email: loginEmail.value, password: loginPassword.value })
+                        });
+
+                        const data = await response.json();
+                        console.log("Response:", data);
+
+                        if (data.success) {
+                            localStorage.setItem("loggedUser", data.name || email);
+                            localStorage.setItem("userRole", data.role);
+                            if (data.role === 'hr') {
+                                window.location.href = '/hr';
+                            } else {
+                                window.location.href = '/technical';
+                            }
+                        } else {
+                            alert(data.message);
+                        }
+                    } catch (err){
+                        console.error(err);
+                        alert("error connecting to server");
+                    }
+                });
+
+                // SIGNUP HANDLER
+                document.getElementById("signupForm").addEventListener("submit", async (e) => {
+                    e.preventDefault();
+
+                    const name = document.getElementById("signupName").value;
+                    const email = document.getElementById("signupEmail").value;
+                    const password = document.getElementById("signupPassword").value;
+                    const role = document.querySelector('input[name="userRole"]:checked')?.value;
+
+                    if(!role){
+                        alert("Please select a role");
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch("/api/auth_bp/signup", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ name, email, password, role })
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            alert("Signup successful!");
+                            showPage('loginPage')
+                        } else {
+                            alert(data.message);
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        alert("Server error");
+                    }
+                });
+
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+            </script>
+        <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99d3d30b0757f15a',t:'MTc2MjkyNzM4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+    </body>
+</html>

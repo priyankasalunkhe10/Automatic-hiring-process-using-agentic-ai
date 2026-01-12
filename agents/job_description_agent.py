@@ -3,12 +3,9 @@ from langchain_openai import ChatOpenAI
 from langchain.prompts import ChatPromptTemplate
 from langgraph.graph import StateGraph, START, END
 from dotenv import load_dotenv
-import requests
+import requests, os
 
 load_dotenv()
-
-LINKEDIN_ACCESS_TOKEN = 'AQUsaAvrBHtyY1gRLBki4Lg2J5QsB19qeATBMMj0BfZ9ZEWHGbWumE1WMPX6bx8UJnjv2awxnMBlA1MAkPapAiXSty7IWmbLQmaBIRZwWX96UjAPTqWxRe7KgbTZzu6P1KiYxiiss1xNItJCjxtCl3ngMw3g91dAapfiBAH3b7Ufel7WcFsHnwwuG50RCoa6qWLTAQYm4E61o_xsbrVG4z9g6QN8xKGl6CQeogVpPi6p19twzLJZ1cTJ3EfpRCiUhK4CfEKMTlbJU0e8dEWg4WOqehs-_9b2AZ-HSbkwdfBkG76OUhnZYqTEoBjqAX-NMid9HwgIEO5NXDKD638LE7_gBT4b-A'
-LINKEDIN_URN = 'YiP2qsmHCL'
 
 class JobState(TypedDict):
     designation: str
@@ -48,6 +45,9 @@ def create_job_description(state: JobState):
                 - Use clear, formal, and direct action verbs (e.g., Develop, Design, Collaborate, Optimize).
                 - Avoid generic statements like “Work on projects.”
 
+                Application Instructions:
+                - Interested candidates can send their resume directly to: aaru30440@gmail.com
+
                 Guidelines:
                 - Keep it under 200 words.
                 - Maintain a corporate and professional tone.
@@ -70,41 +70,11 @@ def create_job_description(state: JobState):
     except Exception as e:
         return {**state, "job_description":f"Error generating job description:{e}"}
     
-def post_JD_to_linkedin(job_description):
-    url = 'https://api.linkedin.com/v2/ugcPosts'
-    post_data = {
-    "author": 'urn:li:person:'+LINKEDIN_URN,
-    "lifecycleState": "PUBLISHED",
-    "specificContent": {
-        "com.linkedin.ugc.ShareContent": {
-            "shareCommentary": {
-                "text": job_description
-            },
-            "shareMediaCategory": "NONE"
-        }
-    },
-    "visibility": {
-        "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"
-    }
-    }
-    headers = {
-    'Authorization': f'Bearer {LINKEDIN_ACCESS_TOKEN}',
-    'Content-Type': 'application/json',
-    'X-Restli-Protocol-Version': '2.0.0'
-    }
-
-    response = requests.post(url, headers=headers, json=post_data)
-
-    if response.status_code == 201:
-        print("Post shared successfully on LinkedIn!")
-    else:
-        print("Error:", response.status_code, response.text)
 
 graph = StateGraph(JobState)
 graph.add_node("create_job_description", create_job_description)
-graph.add_node("post_JD_to_linkedin", post_JD_to_linkedin)
 graph.set_entry_point("create_job_description")
-graph.add_edge("create_job_description","post_JD_to_linkedin")
-graph.add_edge("post_JD_to_linkedin",END)
+graph.add_edge("create_job_description",END)
+
 
 job_description_graph = graph.compile()
