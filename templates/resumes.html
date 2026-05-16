@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Resumes - HireMind AI</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #333;
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+.navbar h2 {
+  margin: 0;
+}
+
+.navbar button {
+  background: white;
+  color: #667eea;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Container */
+.container {
+  width: 90%;
+  margin: 40px auto;
+}
+
+/* Card */
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th {
+  background: #667eea;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+  background: #f4f4ff;
+}
+
+/* Buttons */
+.btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  color: white;
+}
+
+.view-btn {
+  background: #667eea;
+}
+
+.view-btn:hover {
+  background: #5a67d8;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <h2>HireMind AI - Resumes</h2>
+  <button onclick="goBack()">← Back</button>
+</div>
+
+<!-- Content -->
+<div class="container">
+  <div class="card">
+
+    <h3>All Candidate Resumes</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Resume</th>
+        </tr>
+      </thead>
+
+      <tbody id="resumeTable">
+        <tr><td colspan="6">Loading...</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+<script>
+
+// Back button
+function goBack() {
+  window.location.href = "/hr";
+}
+
+// Load resumes
+function loadResumes() {
+  let table = document.getElementById("resumeTable");
+
+  fetch("/api/candidate_bp/all")
+  .then(res => res.json())
+  .then(data => {
+
+    table.innerHTML = "";
+
+    if (data.length === 0) {
+      table.innerHTML = "<tr><td colspan='6'>No resumes found</td></tr>";
+      return;
+    }
+
+    data.forEach(c => {
+      table.innerHTML += `
+        <tr>
+          <td>${c.id}</td>
+          <td>${c.Name || "N/A"}</td>
+          <td>${c.candidate_email}</td>
+          <td>${c.role_applied || "N/A"}</td>
+          <td>${c.screening_status}</td>
+          <td>
+            <a class="btn view-btn" href="/${c.resume}" target="_blank">View</a>
+          </td>
+        </tr>
+      `;
+    });
+
+  })
+  .catch(err => {
+    console.error(err);
+    table.innerHTML = "<tr><td colspan='6'>Error loading resumes</td></tr>";
+  });
+}
+
+window.onload = loadResumes;
+
+
+
+</script>
+
+</body>
+</html>

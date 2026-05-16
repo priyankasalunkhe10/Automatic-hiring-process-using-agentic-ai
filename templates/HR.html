@@ -217,33 +217,50 @@
 
     <div class="step-card mb-4">
       <h3><span class="badge bg-warning me-2">2</span> Job Posting</h3>
-      <button class="btn gradient-btn-warning me-2" id="postLinkedInBtn" onclick="postToLinkedIn()" disabled><i class="bi bi-upload me-1"></i> Post on LinkedIn</button>
-      <button class="btn btn-outline-secondary"><i class="bi bi-list-ul me-1"></i> View Posted Jobs</button>
+      <button class="btn gradient-btn-warning me-2" id="postLinkedInBtn" onclick="postToLinkedIn()"><i class="bi bi-upload me-1"></i> Post on LinkedIn</button>
+      <button class="btn btn-outline-secondary" id="viewPostBtn" onclick="viewPost()" ><i class="bi bi-file-earmark-text me-1"></i> View Post</button>
     </div>
 
     <div class="step-card mb-4">
       <h3><span class="badge bg-success me-2">3</span> Resume Management</h3>
-      <button class="btn gradient-btn-success me-2"><i class="bi bi-download me-1"></i> Pull Resumes</button>
-      <button class="btn btn-outline-secondary"><i class="bi bi-file-earmark-text me-1"></i> View All Resumes</button>
+      <button class="btn gradient-btn-success me-2"  onclick="pullResumes()"><i class="bi bi-download me-1"></i> Pull Resumes</button>
+      <button class="btn btn-outline-secondary"  onclick="window.location.href='/hr/resumes'"><i class="bi bi-file-earmark-text me-1"></i> View All Resumes</button>
+      <div id="resumeContainer"></div>
     </div>
 
     <div class="step-card mb-4">
-      <h3><span class="badge bg-danger me-2">4</span> Candidate Shortlisting</h3>
-      <button class="btn gradient-btn-danger me-2"><i class="bi bi-check-circle me-1"></i> AI Shortlist Candidates</button>
-      <button class="btn btn-outline-secondary"><i class="bi bi-people me-1"></i> View Shortlisted</button>
+      <h3><span class="badge bg-danger me-2">4</span> AI Shortlist candidates</h3>
+      <button onclick="shortlistCandidates()" class="btn gradient-btn-danger me-2"><i class="bi bi-check-circle me-1"></i> AI Shortlist Candidates</button>
+      <button class="btn btn-outline-secondary" onclick="window.location.href='/hr/shortlisted'"><i class="bi bi-people me-1"></i> View Shortlisted</button>
+      <button class="btn gradient-btn-success"  onclick='sendEmails()'><i class="bi bi-send me-1"></i> Send Email</button>
     </div>
 
     <div class="step-card mb-4">
       <h3><span class="badge bg-info me-2">5</span> Interview Process</h3>
-      <button class="btn gradient-btn-purple me-2"><i class="bi bi-envelope me-1"></i> Send Interview Invites</button>
-      <button class="btn btn-outline-secondary"><i class="bi bi-calendar-event me-1"></i> View Schedule</button>
+      <div style="margin-top:20px;">
+
+      <label>Select Interview Date:</label><br>
+      <input type="date" id="interview_date">
+
+      <br><br>
+
+      <label>Select Interview Time:</label><br>
+      <input type="time" id="interview_time">
+
+      <br><br>
+
+      <button onclick="scheduleInterview()" class="btn gradient-btn-danger me-2"><i class="bi bi-check-circle me-1"></i>
+          Schedule Interview
+      </button>
+
+      </div>
     </div>
 
     <div class="step-card mb-4">
       <h3><span class="badge bg-dark me-2">6</span> Offer Management</h3>
-      <button class="btn gradient-btn me-2"><i class="bi bi-file-earmark-plus me-1"></i> Create Offer Letters</button>
-      <button class="btn btn-outline-secondary"><i class="bi bi-file-earmark me-1"></i> View Offers</button>
-      <button class="btn gradient-btn-success"><i class="bi bi-send me-1"></i> Send Offers</button>
+      <button class="btn gradient-btn me-2" onclick="generateOffers()"><i class="bi bi-file-earmark-plus me-1"></i> Create Offer Letters</button>
+      <button class="btn btn-outline-secondary" onclick="window.location.href='/offer-details'"><i class="bi bi-file-earmark me-1"></i> View Offers</button>
+      <button class="btn gradient-btn-success" onclick="sendOffers()"><i class="bi bi-send me-1"></i> Send Offers</button>
     </div>
   </div>
 
@@ -308,7 +325,7 @@
         .map(btn => btn.dataset.value)
         .join(", ");
 
-      if (!designation || !selectedSkills || !experience_level) {
+      if (!designation=== "Select Designation" || !selectedSkills || !experience_level=== "Select Experience") {
         alert("⚠️ Please select designation, at least one skill, and experience level!");
         return;
       }
@@ -321,7 +338,8 @@
         body: JSON.stringify({
           designation,
           technical_skills: selectedSkills,
-          experience_level
+          experience_level,
+          hr_username: localStorage.getItem("loggedUser")
         })
       })
       .then(res => {
@@ -332,6 +350,8 @@
         console.log("Response:", data); 
         if (data.success !== false && data.job_description) {
           generatedDescription = data.job_description;
+          jobId = data.job_id;
+          console.log("Job ID:", jobId);
           document.getElementById("viewDescriptionBtn").disabled = false; 
           document.getElementById("jobDescriptionContent").textContent = generatedDescription;
           document.getElementById("postLinkedInBtn").disabled = false;
@@ -358,8 +378,27 @@
       const modal = new bootstrap.Modal(document.getElementById('jobDescriptionModal'));
       modal.show();
     }
+    let jobId = null;
+    fetch("/create_job", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(jobData)
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        jobId = data.job_id;   
+        console.log("Job ID:", jobId);
+        alert("Job created successfully");
+      }
+    });
+
 
     function postToLinkedIn() {
+      if (!jobId) {
+        alert("⚠️ Job not saved yet. Please create job first.");
+        return;
+      }
       if (!generatedDescription) {
         alert("⚠️ Please generate a job description first!");
         return;
@@ -368,7 +407,7 @@
       fetch("/post_to_linkedin", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ job_description: generatedDescription })
+        body: JSON.stringify({job_id: jobId,job_description: generatedDescription })
       })
         .then(res => res.json())
         .then(data => {
@@ -384,6 +423,205 @@
           alert("🚨 Error posting to LinkedIn. Check console for details.");
         });
     }
+    function viewPost() 
+    {
+      window.open("https://www.linkedin.com/in/aaru-salunkhe-90959a396/", "_blank");
+      document.getElementById("viewPostBtn").disabled = false;
+    }
+
+
+    function pullResumes() {
+        fetch("/extract_resumes", {
+            method: "POST"
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert("Resumes pulled successfully!");
+            console.log(data);
+        })
+        .catch(err => console.error(err));
+    }
+
+    
+    function viewResumes() {
+      let container = document.getElementById("resumeContainer");
+
+      if (!container) {
+          console.error("resumeContainer not found in DOM");
+          alert("Error: Resume container not found!");
+          return;
+      }
+    
+      container.innerHTML = "<p>Loading resumes...</p>";
+      fetch("/api/candidate_bp/all")  
+      .then(res => res.json())
+      .then(data => {
+          console.log("Resumes:", data);
+
+            
+          if (data.length === 0) {
+            container.innerHTML = "<p>No resumes found.</p>";
+            return;
+          }
+
+          container.innerHTML = "";
+
+          data.forEach(c => {
+            container.innerHTML += `
+              <div style="
+                  border:1px solid #ddd;
+                  padding:12px;
+                  margin:10px 0;
+                  border-radius:8px;
+                  background:#f9f9f9;
+                ">
+                  <h5>${c.Name || "No Name"}</h5>
+                          <p><strong>Email:</strong> ${c.candidate_email}</p>
+                          <p><strong>Role:</strong> ${c.role_applied || "N/A"}</p>
+                          <p><strong>Status:</strong> ${c.screening_status}</p>
+                          <a href="${c.resume}" target="_blank">📄 View Resume</a>
+                </div>
+              `;
+            });
+        })
+        .catch(err => {
+            console.error(err);
+            container.innerHTML = "<p style='color:red;'>Error loading resumes</p>";
+        });
+    }
+
+    function shortlistCandidates() {
+
+        fetch("/api/candidate_bp/shortlist", {
+            method: "POST"
+        })
+        .then(async res => {
+         
+          console.log("Status:", res.status);
+
+          const text = await res.text();   
+          console.log("Raw Response:", text);
+
+          try {
+              const data = JSON.parse(text);  
+
+              if (res.ok && data.success) {
+                  alert("✅ AI Shortlisting Done!");
+              } else {
+                  alert("❌ " + (data.error || "Unknown error"));
+              }
+              loadShortlisted();
+          } catch (err) {
+              console.error("JSON Error:", err);
+              alert("❌ Server returned invalid response (not JSON)");
+          }
+      })
+      .catch(err => {
+          console.error("Fetch Error:", err);
+          alert("❌ Network / JS error");
+      });
+    }
+
+    
+    function sendEmails() {
+  fetch("/send_reply", {
+    method: "POST"
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log(data);
+    alert("Emails sent successfully!");
+  })
+  .catch(err => console.error(err));
+}
+
+
+
+async function scheduleInterview() {
+
+    const interview_date =
+        document.getElementById("interview_date").value;
+
+    const interview_time =
+        document.getElementById("interview_time").value;
+
+    console.log(interview_date);
+    console.log(interview_time);
+
+    if (!interview_date || !interview_time) {
+        alert("Please select date and time");
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/schedule-interview", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                interview_date: interview_date,
+                interview_time: interview_time
+            })
+
+        });
+
+        const data = await response.json();
+
+        alert(data.message);
+
+    }
+
+    catch(error) {
+
+        console.log(error);
+
+        alert("Error scheduling interview");
+    }
+}
+
+async function generateOffers(){
+
+    const response = await fetch(
+
+        "/generate-offers",
+
+        {
+            method:"POST"
+        }
+    );
+
+    const data = await response.json();
+
+    alert(data.message);
+}
+
+function viewOffer(id){
+
+    window.location.href = "/offer-details/" + id;
+
+}
+
+async function sendOffers(){
+
+    const response = await fetch(
+
+        "/send-offers",
+
+        {
+            method:"POST"
+        }
+    );
+
+    const data = await response.json();
+
+    alert(data.message);
+}
+
 
   </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

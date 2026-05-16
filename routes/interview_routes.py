@@ -1,8 +1,12 @@
 from flask import Blueprint, request, jsonify
 from models.interview import Interview
-from database.db import db
+from models.candidate import Candidate
+import uuid
+from extensions import db
 
 interview_bp = Blueprint("interview_bp", __name__)
+
+
 
 @interview_bp.get("/all")
 def all_interviews():

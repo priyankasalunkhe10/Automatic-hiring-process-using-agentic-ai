@@ -1,6 +1,6 @@
 from typing import TypedDict
-from langchain_openai import ChatOpenAI
-from langchain.prompts import ChatPromptTemplate
+from langchain_groq import ChatGroq
+from langchain_core.prompts import ChatPromptTemplate
 from langgraph.graph import StateGraph, START, END
 from dotenv import load_dotenv
 import requests, os
@@ -14,7 +14,8 @@ class JobState(TypedDict):
     job_description: str
 
 
-llm = ChatOpenAI(model="gpt-4o-mini")  
+llm = ChatGroq(model="llama-3.1-8b-instant",
+               api_key=os.getenv("GROQ_API_KEY"))  
 
 
 def create_job_description(state: JobState):
@@ -24,7 +25,8 @@ def create_job_description(state: JobState):
         prompt = ChatPromptTemplate.from_template(
             """
                 You are a professional HR assistant at TechHire Techonology, responsible for writing 
-                well-structured, engaging job descriptions for Naukri.com postings.
+                well-structured, engaging job descriptions for linkedin.com postings.This job post is created strictly for academic and research purposes as part of a final-year project.This is not an actual hiring process, and no real recruitment will be conducted.
+
 
                 Create a concise, polished job description using the details below:
                 - Designation: {designation}
@@ -46,7 +48,7 @@ def create_job_description(state: JobState):
                 - Avoid generic statements like “Work on projects.”
 
                 Application Instructions:
-                - Interested candidates can send their resume directly to: aaru30440@gmail.com
+                - Interested candidates can send their resume directly to: techhiretechnology@gmail.com
 
                 Guidelines:
                 - Keep it under 200 words.

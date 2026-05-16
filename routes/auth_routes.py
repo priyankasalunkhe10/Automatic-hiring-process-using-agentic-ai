@@ -1,7 +1,5 @@
 from flask import Blueprint, request, jsonify, session
-from werkzeug.security import check_password_hash
 from models import User
-from database import db
 from extensions import db, bcrypt
 
 auth_bp = Blueprint('auth_bp', __name__)
